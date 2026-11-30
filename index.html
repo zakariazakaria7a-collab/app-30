@@ -1,104 +1,15 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تطبيق 30 درهم</title>
-<meta name="theme-color" content="#6C5CE7">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.json">
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
-body{background:#f1f2f6;padding:15px}
-.card{background:white;border-radius:20px;padding:20px;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,0.1)}
-h1{color:#6C5CE7;font-size:22px}
-.price{font-size:40px;font-weight:bold;color:#00b894;margin:10px 0}
-.price span{font-size:16px;color:#888}
-input{width:100%;padding:15px;border:2px solid #ddd;border-radius:12px;text-align:center;font-size:18px;margin:10px 0;outline:none}
-button{width:100%;padding:15px;border:none;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:8px}
-.btn-check{background:#6C5CE7;color:white}
-.btn-wa{background:#25D366;color:white}
-.btn-install{background:#0984e3;color:white}
-.btn-copy{background:#fdcb6e;color:#2d3436}
-.btn-v2ray{background:#00b894;color:white}
-.box{background:#dfe6e9;border-radius:12px;padding:12px;margin-top:12px;font-size:14px;line-height:1.7;text-align:right}
-.server-box{background:#2d3436;color:#fff;border-radius:12px;padding:15px;margin-top:12px;text-align:right;word-break:break-all;font-size:12px}
-.small{font-size:13px;color:#636e72;margin-top:5px}
-.hidden{display:none}
-</style>
-</head>
-<body>
-<div class="card">
-<h1>🔥 تطبيق 30 درهم 🔥</h1>
-<p>إنترنت بلا حدود - VLESS سريع</p>
-<div class="price">30 <span>درهم / شهر</span></div>
-
-<input id="codeInput" placeholder="دخل الكود ديالك هنا">
-<button class="btn-check" onclick="checkCode()">تأكد من الكود ✅</button>
-<div id="result"></div>
-
-<div id="serverArea" class="hidden">
-<div class="server-box">
-<b style="color:#00cec9">✅ الكود صحيح! السيرفر ديالك واجد:</b><br><br>
-<b>العنوان:</b> 104.18.41.245<br>
-<b>البورت:</b> 443<br>
-<b>النوع:</b> VLESS + WS + TLS<br>
-<b>المسار:</b> /cdn-cgi/ws<br><br>
-<span style="color:#ffeaa7">الرابط كامل:</span><br>
-<span id="vlessLink">vless://fda89998-7e9a-4494-857a-cd0d00661b58@104.18.41.245:443?type=ws&encryption=none&security=tls&path=%2fcdn-cgi%2fws#vless-ws-tls</span>
-</div>
-<button class="btn-copy" onclick="copyServer()">📋 نسخ السيرفر</button>
-<button class="btn-v2ray" onclick="openV2ray()">🚀 فتح فـ v2rayNG</button>
-<div class="box">
-<b>كيفاش تتصل؟</b><br>
-1 - نزل تطبيق <b>v2rayNG</b> من Play Store<br>
-2 - ورك على + و ختار <b>Import from clipboard</b><br>
-3 - ورك على نسخ السيرفر من هنا، و لصقو تم<br>
-4 - ورك على السيرفر و ورك على زر التشغيل<br>
-5 - صافي، غادي يخدم ليك الإنترنت 🔥
-</div>
-</div>
-
-<button class="btn-install" onclick="installApp()">📱 سطالي التطبيق فالتيليفون</button>
-<button class="btn-wa" onclick="goWhats()">شري كود من واتساب 💬</button>
-
-<div class="box">
-<b>معلومات:</b><br>
-- الكود كيتبدل كل 24 ساعة<br>
-- السيرفر سريع و ثابت<br>
-- إلا ما خدمش ليك، تواصل معانا فواتساب
-</div>
-</div>
-
-<script>
-const VLESS = "vless://fda89998-7e9a-4494-857a-cd0d00661b58@104.18.41.245:443?type=ws&encryption=none&security=tls&path=%2fcdn-cgi%2fws#vless-ws-tls";
-let deferredPrompt;
-window.addEventListener('beforeinstallprompt', (e)=>{ e.preventDefault(); deferredPrompt=e; });
-function installApp(){
- if(deferredPrompt){ deferredPrompt.prompt(); }
- else{ alert('دير 3 نقاط فوق فالمتصفح > إضافة إلى الشاشة الرئيسية'); }
+{
+  "name": "تطبيق 30 درهم",
+  "short_name": "30DH",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#7c3aed",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
-function checkCode(){
- let c=document.getElementById('codeInput').value.trim();
- if(!c){ alert('دخل الكود بعدا'); return; }
- // دابا أي كود كيقبلو، من بعد نقدر نديرو أكواد خاصة
- document.getElementById('serverArea').classList.remove('hidden');
- document.getElementById('result').innerHTML='<div class="box" style="background:#d4efdf">✅ مرحبا بيك! السيرفر ديالك لتحت 👇</div>';
- window.scrollTo(0, document.body.scrollHeight);
-}
-function copyServer(){
- navigator.clipboard.writeText(VLESS).then(()=>{
-   alert('✅ تم نسخ السيرفر! دابا سير لـ v2rayNG و ديرو لصق');
- }).catch(()=>{
-   let t=document.createElement('textarea'); t.value=VLESS; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); alert('✅ تم نسخ السيرفر!');
- });
-}
-function openV2ray(){
- window.location.href = VLESS;
- setTimeout(()=>{ alert('إلا ما تحلش بوحدو، دير نسخ السيرفر و لصقو فـ v2rayNG'); }, 1000);
-}
-function goWhats(){ window.open('https://wa.me/212600000000?text=بغيت نشري كود 30 درهم','_blank'); }
-</script>
-</body>
-</html>
